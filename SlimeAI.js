@@ -21,7 +21,7 @@ function newSlimeAI(onLeft,name) {
     onLeft            : onLeft,
 
     // ouptut after move
-    movement          : 0, // 0=none, 1=toNet, 2=toWall
+    movement          : 0, // 0=none, 1=left, 2=right
     jumpSet           : 0, // slime wants to jump
 
     // input to moveLogic
@@ -39,7 +39,7 @@ function newSlimeAI(onLeft,name) {
 
 	this.ballToEnemyWall   = gameWidth - ball.x;
 	this.ballVXToEnemyWall = -ball.velocityX;
-	moveLogic(slimeLeft,slimeRight);
+	this.moveLogic(slimeLeft,slimeRight);
       } else {
         this.meToEnemyWall     = slimeRight.x;
         this.enemyToTheirWall  = slimeLeft.x;
@@ -57,11 +57,11 @@ function newSlimeAI(onLeft,name) {
     },
     moveToNet : function() {
       //console.log('moveToNet');
-      this.movement = 1;
+      this.movement = this.onLeft ? 2 : 1;
     },
     moveToWall : function() {
       //console.log('moveToWall');
-      this.movement = 2;
+      this.movement = this.onLeft ? 1 : 2;
     },
     jump : function() {
       //console.log('jump');
